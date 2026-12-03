@@ -1,19 +1,21 @@
 from models.property import Property
+from models.client import Client
 
-p1 = Property("P001", "Sea view flat", "Alexandria", "apartment",
-              120, 2400000, "sale")
+flat = Property("P001", "Sea view flat", "Alexandria", "apartment",
+                120, 2400000, "sale")
+villa = Property("P002", "Villa with garden", "Cairo", "villa",
+                 400, 9000000, "sale")
 
-p1.show_info()
-print("Price per meter:", p1.price_per_meter())
+c1 = Client("C001", "Ahmed Ali", "01012345678", "ahmed@mail.com",
+            3000000, "apartment")
 
-p1.update_price(2500000)
-print("New price:", p1.price)
+c1.show_info()
+print("Can afford the flat?", c1.can_afford(flat))
+print("Can afford the villa?", c1.can_afford(villa))
+print("Is the flat a good match?", c1.is_good_match(flat))
+print("Is the villa a good match?", c1.is_good_match(villa))
 
-p1.close_deal()
-p1.show_info()
-
-# now we try to sell it again, it should give an error
 try:
-    p1.close_deal()
+    c1.update_budget(0)
 except ValueError as error:
     print("Error:", error)
