@@ -1,5 +1,5 @@
 # deal.py
-# This file has the Deal class (when a property is sold or rented)
+# This current  file has deals (when a property is sold or rented)
 
 
 class Deal:

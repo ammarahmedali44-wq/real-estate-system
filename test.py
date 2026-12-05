@@ -1,38 +1,44 @@
 from models.property import Property
 from models.client import Client
 from models.agent import Agent
-from models.deal import Deal
+from agency import Agency
 
-flat = Property("P001", "Sea view flat", "Alexandria", "apartment",
-                120, 2400000, "sale")
-shop = Property("P002", "Small shop", "Cairo", "office",
-                50, 15000, "rent")
+agency = Agency("Nile Homes")
 
-c1 = Client("C001", "Ahmed Ali", "01012345678", "ahmed@mail.com",
-            3000000, "apartment")
-c2 = Client("C002", "Sara Hassan", "01198765432", "sara@mail.com",
-            20000, "office")
+agency.add_property(Property("P001", "Sea view flat", "Alexandria",
+                             "apartment", 120, 2400000, "sale"))
+agency.add_property(Property("P002", "Villa with garden", "New Cairo",
+                             "villa", 400, 9000000, "sale"))
+agency.add_client(Client("C001", "Ahmed Ali", "01012345678",
+                         "ahmed@mail.com", 3000000, "apartment"))
+agency.add_agent(Agent("A001", "Omar Khaled", "01055555555", 0.02))
 
-agent1 = Agent("A001", "Omar Khaled", "01055555555", 0.02)
+print("Available before:", len(agency.available_properties()))
 
-# first deal: selling the flat
-d1 = Deal("D001", flat, c1, agent1, flat.price, "2026-12-03")
-flat.close_deal()
-agent1.add_deal(d1)
+deal = agency.make_deal("D001", "P001", "C001", "A001", "2026-12-05")
+print("Deal done:", deal.deal_id, "-", deal.property.title, "->",
+      deal.client.name)
 
-# second deal: renting the shop
-d2 = Deal("D002", shop, c2, agent1, shop.price, "2026-12-04")
-shop.close_deal()
-agent1.add_deal(d2)
+print("Available after:", len(agency.available_properties()))
 
-d1.show_info()
-d2.show_info()
-print("Commission from deal 1:", d1.calculate_commission())
-agent1.show_info()
-print("Total sales:", agent1.total_sales())
-print("Row for CSV:", d1.to_row())
+# now the wrong cases
+try:
+    agency.make_deal("D002", "P999", "C001", "A001", "2026-12-05")
+except ValueError as error:
+    print("Error:", error)
 
 try:
-    agent1.update_commission_rate(5)
+    agency.make_deal("D003", "P002", "C001", "A001", "2026-12-05")
+except ValueError as error:
+    print("Error:", error)
+
+try:
+    agency.make_deal("D004", "P001", "C001", "A001", "2026-12-05")
+except ValueError as error:
+    print("Error:", error)
+
+try:
+    agency.add_client(Client("C001", "Someone", "0100", "x@mail.com",
+                             1000, "villa"))
 except ValueError as error:
     print("Error:", error)
