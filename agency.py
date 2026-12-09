@@ -96,4 +96,4 @@ class Agency:
                         property.price, date)
         self.deals.append(new_deal)
         agent.add_deal(new_deal)
-        return new_deal 
+        return new_deal

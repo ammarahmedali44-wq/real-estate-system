@@ -1,5 +1,5 @@
 # property.py
-#This file has the kind of property such as : (a flat, villa, office or land)
+# This file has the kind of property such as : (a flat, villa, office or land)
 
 
 class Property:
