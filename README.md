@@ -1,38 +1,45 @@
-Real Estate Management System
- A simple program build for a real estate company.This was my individual project for B100 – Introduction to Computer Programming with Python at Gisma University of Applied Sciences.
-   
-the problem: 
-Real estate offices often track their properties, clients, and deals in notebooks or messy Excel sheets. This makes it hard to know what's still available or which property fits which client. This program solves that.
+# Real Estate Management System
 
-What It Does:
+A simple program built for a real estate company. This was my individual project for **B100 – Introduction to Computer Programming with Python** at Gisma University of Applied Sciences.
 
-Keep track of properties (apartments, villas, offices, land) for sale or rent
+## The problem
 
-Store client info with their budget and what type of property they want
+Real estate offices often track their properties, clients and deals in notebooks or messy Excel sheets. This makes it hard to know what's still available or which property fits which client. This program solves that.
 
-Manage agents and their commission rates
+## What it does
 
-Match clients with properties that fit their budget and preferences
+- Keep track of properties (apartments, villas, offices, land) for sale or rent
+- Store client info with their budget and what type of property they want
+- Manage agents and their commission rates
+- Match clients with properties that fit their budget and preferences
+- Make deals (sell or rent) and automatically calculate agent commission
+- View a simple business report
+- Save everything to CSV files so your data persists after closing
 
-Make deals (sell or rent) and automatically calculate agent commission
+## Requirements
 
-View a simple business report
+- Python 3.10 or newer
+- No extra libraries needed (only `csv`, `os` and `datetime`, which come with Python)
 
-Save everything to CSV files so your data persists after closing
+## How to run
 
-How to run 
-1. clone this repo: 
-git clone https://github.com/ammarahmedali44-wq/real-estate-system.git
-cd real-estate-system
+1. Clone this repo:
+   ```
+   git clone https://github.com/ammarahmedali44-wq/real-estate-system.git
+   cd real-estate-system
+   ```
+2. Run it:
+   ```
+   python main.py
+   ```
+3. Pick an option from the menu by typing its number and pressing Enter.
 
-2. run it:
-python main.py
+The `data` folder and CSV files are created automatically the first time you save.
 
-3. Pick an option from the menu by typing its number and click Enter.
-       (example)
-the data folder and CSV files are created automatically the first time you save.
+## Example usage
 
-Adding a property: 
+Adding a property (with some wrong input on purpose):
+```
 ========== REAL ESTATE SYSTEM ==========
 1. Show all properties
 2. Show available properties
@@ -51,32 +58,50 @@ Price (EGP): abc
 Price (EGP): 2400000
 For ['sale', 'rent']: sale
 Property added with id P001
+```
 
 Making a deal:
+```
 Choose: 10
 Property id: P001
 Client id: C001
 Agent id: A001
 Deal done!
-D001 | SALE | Sea view flat | client: Ahmed Ali | agent: Omar | 2400000.0 EGP | 2026-12-05
+D001 | SALE | Sea view flat | client: Ahmed Ali | agent: Omar Khaled | 2400000.0 EGP | 2026-12-09
 Agent commission: 48000.0 EGP
+```
 
-###Features ###
+Trying to sell the same property again:
+```
+Choose: 10
+Property id: P001
+Client id: C001
+Agent id: A001
+Can't make the deal: This property is already sold
+```
 
-Menu that keeps running until you choose to exit
+## Features
 
-Input validation – asks again if you type text instead of a number, or pick an invalid type
+- Menu that keeps running until you choose to exit
+- Input validation – asks again if you type text instead of a number, or pick an invalid type
+- Error handling – deals with wrong IDs, insufficient budget, already-sold properties and broken CSV lines
+- Client matching – shows only available properties of the right type within the client's budget
+- Auto-generated IDs (P001, C001, A001, D001) and automatic deal dates
+- CSV storage – data loads on startup and saves when you exit
 
-Error handling – deals with wrong IDs, insufficient budget, already-sold properties, and broken CSV lines
+## Files
 
-Client matching – shows only available properties of the right type within the client's budget
+- `main.py` – starts the program and shows the menu
+- `agency.py` – the Agency class, it holds all the lists and makes the deals
+- `storage.py` – saves and loads the data from the CSV files
+- `test.py` – small tests I used while building the classes
+- `models/` – the main classes:
+  - `property.py`
+  - `client.py`
+  - `agent.py`
+  - `deal.py`
+- `data/` – sample data saved by the program (properties, clients, agents, deals)
 
-Auto-generated IDs (P001, C001, A001, D001) and automatic deal dates
+## Author
 
-CSV storage – data loads on startup and saves when you exit
-
-
-Author
 Ammar Ahmed – Gisma University of Applied Sciences
-
-Feel free to reach out if you have questions or want to contribute :/
